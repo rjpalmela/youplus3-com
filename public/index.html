@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>You+3: games for four</title>
+<meta name="description" content="Browser games for one to four players. Bring up to three friends, and AI takes the empty seats.">
+<meta name="theme-color" content="#ffc72e">
+<link rel="canonical" href="https://youplus3.com/">
+<meta property="og:type" content="website"><meta property="og:url" content="https://youplus3.com/">
+<meta property="og:title" content="You+3: games for four"><meta property="og:description" content="Bring up to three friends. AI takes the empty seats.">
+<meta property="og:image" content="https://youplus3.com/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/icon-180.png">
+<link rel="preload" href="/anybody.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body data-game="kart">
+<header>
+  <a class="logo" href="/" aria-label="You+3"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="4" y="4" width="26" height="26" rx="7"/><circle cx="47" cy="17" r="8"/><circle cx="17" cy="47" r="8"/><circle cx="47" cy="47" r="8"/></svg><span>You+3</span></a>
+  <button id="lang" type="button"></button>
+</header>
+<main>
+  <section class="stage">
+    <div class="scenes" aria-hidden="true"></div>
+    <h1 id="big">You + 3</h1>
+    <div class="cast" aria-hidden="true"></div>
+  </section>
+  <section class="panel">
+    <div class="seats" role="group"></div>
+    <div class="row">
+      <div class="about"><h2 id="name"></h2><p id="text"></p></div>
+      <div class="cta"><a id="play" href="https://kart.youplus3.com/"></a><p id="who" role="status"></p></div>
+    </div>
+  </section>
+  <nav></nav>
+</main>
+<footer><p id="foot"></p></footer>
+<noscript><p class="plain"><a href="https://kart.youplus3.com/">Bairro Kart</a> <a href="https://nullfront.youplus3.com/">Nullfront</a> <a href="https://blockrush.youplus3.com/">Blockrush</a></p></noscript>
+<script type="module" src="/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,63 @@
+// One entry per game. To add a game: add it here, put four characters (name-0..3.webp) and a scene (bg-name.webp) in img/, and give it a colour in style.css.
+const GAMES = {
+  kart: { name: 'Bairro Kart', url: 'https://kart.youplus3.com/', friends: '?friends', colour: '#ffc72e',
+    kind: ['Racing', 'Corridas'], text: ['Kart races through real streets. Start in Rossio, Lisbon, then draw a track around your own block.', 'Corridas de karts em ruas reais. Começa no Rossio e depois desenha uma pista à volta da tua casa.'] },
+  nullfront: { name: 'Nullfront', url: 'https://nullfront.youplus3.com/', friends: '?friends', colour: '#8a5cff',
+    kind: ['Strategy', 'Estratégia'], text: ['Real-time strategy in a frozen port. Build a base, send in the machines and be the last army standing.', 'Estratégia em tempo real num porto gelado. Constrói a base, envia as máquinas e sê o último exército de pé.'] },
+  blockrush: { name: 'Blockrush', url: 'https://blockrush.youplus3.com/', friends: '', colour: '#ff6d56',
+    kind: ['Board game', 'Tabuleiro'], text: ['A property board game where everyone rolls at once. The streets, the money and the language are your own.', 'Um jogo de propriedades em que todos lançam os dados ao mesmo tempo, com as ruas, a moeda e a língua de cada um.'] },
+};
+const $ = (s) => document.querySelector(s), ids = Object.keys(GAMES), still = matchMedia('(prefers-reduced-motion:reduce)').matches;
+const asked = new URLSearchParams(location.search).get('lang');
+let pt = (asked || navigator.language || 'en').toLowerCase().startsWith('pt'), friend = [true, true, false], game = ids.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'kart';
+const L = (en, p) => (pt ? p : en);
+const PERSON = '<svg viewBox="0 0 20 20" width="18" aria-hidden="true" fill="currentColor"><circle cx="10" cy="5.6" r="4"/><path d="M2.6 18.5c0-4.6 3-7.2 7.4-7.200s7.4 2.6 7.4 7.200z"/></svg>';
+const CHIP = '<svg viewBox="0 0 20 20" width="18" aria-hidden="true" fill="currentColor"><path fill-rule="evenodd" d="M9 1h2v3h5a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h5zM6.5 8.500v3h2v-3zm5 0v3h2v-3z"/></svg>';
+
+$('.scenes').innerHTML = `<img data-g="${game}" src="/img/bg-${game}.webp" alt="">`;
+$('.cast').innerHTML = [0, 1, 2, 3].map((i) => `<div style="--i:${3 - i}"><img alt=""></div>`).join('');
+
+function party() {
+  const n = friend.filter(Boolean).length, ai = 3 - n, f = n && L(n > 1 ? `${n} friends` : '1 friend', n > 1 ? `${n} amigos` : '1 amigo'), a = ai && L(`${ai} AI`, `${ai} IA`);
+  $('#who').textContent = f && a ? L(`You, ${f} and ${a}`, `Tu, ${f} e ${a}`) : L(`You and ${f || a}`, `Tu e ${f || a}`);
+  $('#play').href = GAMES[game].url + (n ? GAMES[game].friends : ''); $('#play').textContent = n ? L('Play with friends', 'Jogar com amigos') : L('Play now', 'Jogar já');
+  document.querySelectorAll('.cast div').forEach((d, i) => d.classList.toggle('ai', i > 0 && !friend[i - 1]));
+}
+function seats() {
+  const s = $('.seats'); s.setAttribute('aria-label', L('Who sits in each seat', 'Quem ocupa cada lugar'));
+  s.innerHTML = `<div class="you">${PERSON}${L('You', 'Tu')}</div>` + friend.map((f, i) => `<button type="button" data-i="${i}" aria-pressed="${f}" aria-label="${L(`Seat ${i + 2}: friend`, `Lugar ${i + 2}: amigo`)}">${f ? PERSON + L('Friend', 'Amigo') : CHIP + L('AI', 'IA')}</button>`).join('');
+}
+function show(first) {
+  const g = GAMES[game]; document.body.dataset.game = game; $('meta[name=theme-color]').content = getComputedStyle(document.body).getPropertyValue('--c').trim();
+  $('#name').textContent = g.name; $('#text').textContent = L(...g.text);
+  const box = $('.scenes'); let bg = box.querySelector(`[data-g=${game}]`);
+  if (!bg) { bg = new Image(); bg.alt = ''; bg.dataset.g = game; bg.src = `/img/bg-${game}.webp`; box.append(bg); bg.offsetWidth; }
+  const now = game; (bg.decode?.() ?? Promise.resolve()).catch(() => {}).then(() => { if (now === game) for (const b of box.children) b.classList.toggle('on', b === bg); });
+  const cast = $('.cast'), pics = [...cast.querySelectorAll('img')]; cast.classList.remove('in'); if (!first) pics.forEach((p) => p.removeAttribute('src'));
+  pics.forEach((p, i) => { p.src = `/img/${game}-${i}.webp`; });
+  Promise.all(pics.map((p) => p.decode().catch(() => {}))).then(() => { if (now === game && !still) cast.classList.add('in'); });
+  document.querySelectorAll('nav button').forEach((b) => b.setAttribute('aria-current', b.dataset.g === game)); party(); fit();
+}
+function words() {
+  document.documentElement.lang = pt ? 'pt-PT' : 'en'; document.title = L('You+3: games for four', 'You+3: jogos para quatro');
+  $('#big').textContent = L('You + 3', 'Tu + 3'); $('#lang').textContent = pt ? 'English' : 'Português'; $('#lang').lang = pt ? 'en' : 'pt';
+  $('#foot').textContent = L('Nothing to install: the games open in your browser. This page uses no cookies or visitor statistics.', 'Nada para instalar: os jogos abrem no browser. Esta página não usa cookies nem estatísticas de visitas.');
+  $('nav').setAttribute('aria-label', L('Games', 'Jogos')); $('nav').innerHTML = ids.map((g) => `<button type="button" data-g="${g}" style="--g:${GAMES[g].colour}"><b>${GAMES[g].name}</b><span>${L(...GAMES[g].kind)}</span></button>`).join('');
+  seats();
+}
+// The headline is as large as its line and the space between the logo and the characters allow.
+function fit() {
+  const h = $('#big'), box = $('.stage'), range = document.createRange(); h.style.fontSize = '100px'; range.selectNodeContents(h);
+  const wide = range.getBoundingClientRect().width, room = box.clientHeight - parseFloat(getComputedStyle(h).bottom) - $('header').offsetHeight - 14;
+  h.style.fontSize = Math.max(40, Math.min((box.clientWidth * .94 / wide) * 100, room / .74)) + 'px';
+}
+const pick = (g) => { if (g === game) return; game = g; history.replaceState(null, '', '#' + g); show(); };
+
+$('.seats').onclick = (e) => {
+  const b = e.target.closest('button'); if (!b) return; const i = +b.dataset.i; friend[i] = !friend[i]; seats(); party(); $(`.seats [data-i="${i}"]`).focus({ preventScroll: true });
+  const d = $('.cast').children[i + 1]; $('.cast').classList.remove('in'); d.classList.remove('hop'); d.offsetWidth; d.classList.add('hop');
+};
+$('nav').onclick = (e) => { const b = e.target.closest('button'); if (b) { pick(b.dataset.g); if (scrollY > 0) scrollTo({ top: 0, behavior: still ? 'auto' : 'smooth' }); } };
+$('#lang').onclick = () => { pt = !pt; words(); show(true); history.replaceState(null, '', `?lang=${pt ? 'pt' : 'en'}#${game}`); };
+addEventListener('hashchange', () => { const g = location.hash.slice(1); if (ids.includes(g)) pick(g); });
+words(); show(true); fit(); document.fonts.ready.then(fit); addEventListener('resize', fit);
