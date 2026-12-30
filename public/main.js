@@ -8,8 +8,10 @@ const GAMES = {
     kind: ['Board game', 'Tabuleiro'], text: ['A property board game where everyone rolls at once. The streets, the money and the language are your own.', 'Um jogo de propriedades em que todos lançam os dados ao mesmo tempo, com as ruas, a moeda e a língua de cada um.'] },
 };
 const $ = (s) => document.querySelector(s), ids = Object.keys(GAMES), still = matchMedia('(prefers-reduced-motion:reduce)').matches;
-const asked = new URLSearchParams(location.search).get('lang');
-let pt = (asked || navigator.language || 'en').toLowerCase().startsWith('pt'), friend = [true, true, false], game = ids.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'kart';
+// The page is written in one language. A Portuguese speaker on the English address moves to /pt/, unless they chose English.
+const pt = location.pathname.startsWith('/pt'), asked = new URLSearchParams(location.search).get('lang');
+if (!pt && !asked && (navigator.language || '').toLowerCase().startsWith('pt')) location.replace('/pt/' + location.hash);
+let friend = [true, true, false], game = ids.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'kart';
 const L = (en, p) => (pt ? p : en);
 const PERSON = '<svg viewBox="0 0 20 20" width="18" aria-hidden="true" fill="currentColor"><circle cx="10" cy="5.6" r="4"/><path d="M2.6 18.5c0-4.6 3-7.2 7.4-7.200s7.4 2.6 7.4 7.200z"/></svg>';
 const CHIP = '<svg viewBox="0 0 20 20" width="18" aria-hidden="true" fill="currentColor"><path fill-rule="evenodd" d="M9 1h2v3h5a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h5zM6.5 8.500v3h2v-3zm5 0v3h2v-3z"/></svg>';
@@ -39,7 +41,6 @@ function show(first) {
   document.querySelectorAll('nav button').forEach((b) => b.setAttribute('aria-current', b.dataset.g === game)); party(); fit();
 }
 function words() {
-  document.documentElement.lang = pt ? 'pt-PT' : 'en'; document.title = L('You+3: games for four', 'You+3: jogos para quatro');
   $('#big').textContent = L('You + 3', 'Tu + 3'); $('#lang').textContent = pt ? 'English' : 'Português'; $('#lang').lang = pt ? 'en' : 'pt';
   $('#foot').textContent = L('Nothing to install: the games open in your browser. This page uses no cookies or visitor statistics.', 'Nada para instalar: os jogos abrem no browser. Esta página não usa cookies nem estatísticas de visitas.');
   $('nav').setAttribute('aria-label', L('Games', 'Jogos')); $('nav').innerHTML = ids.map((g) => `<button type="button" data-g="${g}" style="--g:${GAMES[g].colour}"><b>${GAMES[g].name}</b><span>${L(...GAMES[g].kind)}</span></button>`).join('');
@@ -58,6 +59,6 @@ $('.seats').onclick = (e) => {
   const d = $('.cast').children[i + 1]; $('.cast').classList.remove('in'); d.classList.remove('hop'); d.offsetWidth; d.classList.add('hop');
 };
 $('nav').onclick = (e) => { const b = e.target.closest('button'); if (b) { pick(b.dataset.g); if (scrollY > 0) scrollTo({ top: 0, behavior: still ? 'auto' : 'smooth' }); } };
-$('#lang').onclick = () => { pt = !pt; words(); show(true); history.replaceState(null, '', `?lang=${pt ? 'pt' : 'en'}#${game}`); };
+$('#lang').onclick = () => { location.href = (pt ? '/?lang=en#' : '/pt/#') + game; };
 addEventListener('hashchange', () => { const g = location.hash.slice(1); if (ids.includes(g)) pick(g); });
 words(); show(true); fit(); document.fonts.ready.then(fit); addEventListener('resize', fit);

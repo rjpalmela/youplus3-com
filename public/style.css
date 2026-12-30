@@ -10,11 +10,11 @@ a{color:inherit}button{font:inherit;color:inherit;cursor:pointer}
 header{position:absolute;z-index:5;inset:0 0 auto;display:flex;justify-content:space-between;align-items:center;padding:max(16px,env(safe-area-inset-top)) var(--gap) 0}
 .logo{display:flex;align-items:center;gap:10px;background:#fff;color:var(--ink);text-decoration:none;font-weight:850;font-stretch:115%;font-size:18px;padding:8px 16px 8px 9px;border-radius:12px}
 .logo svg{width:26px;fill:var(--ink)}
-#lang{background:#fff;color:var(--ink);border:0;border-radius:12px;font-weight:700;padding:0 16px;height:42px}
+#lang{background:#fff;color:var(--ink);border:0;display:flex;align-items:center;text-decoration:none;border-radius:12px;font-weight:700;padding:0 16px;height:42px}
 header :focus-visible{outline-color:#fff;box-shadow:0 0 0 6px var(--ink)}
 
 main{flex:1;display:flex;flex-direction:column}
-.stage{position:relative;overflow-x:clip;flex:1;min-height:clamp(270px,54dvh,720px);isolation:isolate}
+.stage{position:relative;overflow-x:clip;isolation:isolate}
 .scenes{position:absolute;inset:0;overflow:hidden;background:var(--ink)}
 .scenes img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.06);transition:opacity .6s,transform 1.4s cubic-bezier(.2,.7,.2,1)}
 .scenes img.on{opacity:1;transform:none}
@@ -25,7 +25,7 @@ h1{position:absolute;left:0;right:0;bottom:clamp(60px,15dvh,170px);text-align:ce
 .cast div{display:flex;justify-content:center;align-items:end;height:clamp(150px,40dvh,480px)}
 .cast img{display:block;max-width:var(--w,100%);max-height:100%;object-fit:contain;object-position:bottom;margin-bottom:-14px;transition:filter .3s,opacity .3s;filter:drop-shadow(0 10px 8px #0006)}
 [data-game=nullfront] .cast{--w:118%}[data-game=kart] .cast{--w:104%}[data-game=blockrush] .cast{--w:88%}
-@media (min-width:761px){[data-game=blockrush] .cast div{height:31dvh}[data-game=blockrush] h1{bottom:23dvh}}
+@media (min-width:761px){[data-game=blockrush] .cast div{height:31dvh}[data-game=blockrush] #big{bottom:23dvh}}
 .cast .ai img{filter:grayscale(1) brightness(.72) contrast(1.15) drop-shadow(0 10px 8px #0006)}
 @media (prefers-reduced-motion:no-preference){
   .cast.in img{animation:drive .75s cubic-bezier(.16,.9,.3,1) both;animation-delay:calc(var(--i)*70ms)}
@@ -57,18 +57,33 @@ nav span{color:#b9b6c6;font-size:15px}
 nav button:hover{background:#24222e}nav button[aria-current=true]{border-top-color:var(--g)}
 nav :focus-visible,footer :focus-visible{outline-color:#fff;outline-offset:-5px}
 footer{background:var(--ink);color:#b9b6c6;font-size:14px;padding:4px var(--gap) max(20px,env(safe-area-inset-bottom))}
-.plain{padding:20px;display:flex;gap:20px}
+
+/* text below the stage, and the page of each game */
+main>.stage{flex:none}
+.stage{height:max(270px,calc(100dvh - 385px))}
+.more{background:var(--ink);color:#fff;padding:clamp(36px,6vh,72px) var(--gap) clamp(40px,7vh,80px)}
+.more h2{font-size:clamp(25px,2.9vw,42px);max-width:22ch;line-height:1.08}.more .faq+h2{margin-top:clamp(44px,7vh,72px)}
+.intro{max-width:62ch;margin-top:16px;font-size:18px;color:#dcd9e6}
+.games{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px;margin-top:30px}
+.games article{padding:22px 22px 20px;border-radius:16px;background:#ffc72e;color:var(--ink)}.games .nullfront{background:#5b2ad6;color:#fff}.games .blockrush{background:#ff6d56}
+.games h3{font-size:24px;font-weight:900;font-stretch:120%;line-height:1.1}.games h3 a{text-decoration:none}.games p{margin-top:10px}.games p a{font-weight:750}
+.faq{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:30px clamp(28px,5vw,80px);margin-top:36px}
+.faq h3{font-size:19px;font-weight:800;font-stretch:108%;line-height:1.25}.faq p{color:#dcd9e6;max-width:58ch;margin-top:7px;font-size:17px}
+.more :focus-visible{outline-color:#fff}
+.page .stage{height:clamp(250px,46dvh,520px)}.page .cast div{height:clamp(140px,34dvh,390px)}
+.lead{padding:clamp(28px,5vh,52px) var(--gap) clamp(32px,6vh,60px)}.lead .name{font-weight:800;font-size:18px}.lead h1{position:static;text-align:left;color:inherit;font-size:clamp(32px,5vw,72px);line-height:1;letter-spacing:-.025em;word-spacing:0;font-stretch:120%;white-space:normal;max-width:19ch;margin-top:8px;text-wrap:balance}.lead h1+p{font-size:clamp(17px,1.4vw,20px);max-width:60ch;margin-top:18px}.lead #play{display:inline-block;margin-top:26px}
 
 @media (max-width:760px){
-  .stage{min-height:46dvh}
-  h1{bottom:max(58px,8dvh)}[data-game=blockrush] h1{bottom:16.5dvh}
+  .page .cast div{height:22dvh}.page[data-game] .lead h1{font-size:34px}
+  .stage{height:46dvh}
+  #big{bottom:max(58px,8dvh)}[data-game=blockrush] #big{bottom:16.5dvh}
   .cast{padding:0 8px;gap:0}.cast div{height:25dvh}
   .seats{gap:7px}.seats svg{display:none}
   .row{flex-direction:column;align-items:stretch;gap:20px}
   nav span{display:none}nav button{padding:13px 10px 16px 14px}nav button+button{padding-left:8px}
 }
 @media (max-height:520px) and (orientation:landscape){
-  .stage{min-height:52dvh}h1{clip-path:inset(50%)}.cast div,[data-game=blockrush] .cast div{height:40dvh}
+  .stage{height:52dvh}#big{clip-path:inset(50%)}.cast div,[data-game=blockrush] .cast div{height:40dvh}
   .seats{padding-top:12px;padding-bottom:12px}.seats>*{height:44px}#play{padding:14px 34px}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
