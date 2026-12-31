@@ -42,7 +42,7 @@ function show(first) {
 }
 function words() {
   $('#big').textContent = L('You + 3', 'Tu + 3'); $('#lang').textContent = pt ? 'English' : 'Português'; $('#lang').lang = pt ? 'en' : 'pt';
-  $('#foot').textContent = L('Nothing to install: the games open in your browser. This page uses no cookies or visitor statistics.', 'Nada para instalar: os jogos abrem no browser. Esta página não usa cookies nem estatísticas de visitas.');
+  $('#foot').textContent = L('Free, no ads and nothing to install: the games open in your browser. This page uses no cookies or visitor statistics.', 'Grátis, sem publicidade e sem instalar nada: os jogos abrem no browser. Esta página não usa cookies nem estatísticas de visitas.');
   $('nav').setAttribute('aria-label', L('Games', 'Jogos')); $('nav').innerHTML = ids.map((g) => `<button type="button" data-g="${g}" style="--g:${GAMES[g].colour}"><b>${GAMES[g].name}</b><span>${L(...GAMES[g].kind)}</span></button>`).join('');
   seats();
 }
