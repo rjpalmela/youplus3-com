@@ -8,6 +8,7 @@ The front page of [youplus3.com](https://youplus3.com): browser games for one to
 | Nullfront | nullfront.youplus3.com | nullfront |
 | Blockrush | blockrush.youplus3.com | fast-monopoly |
 | Speedy Eights | speedyeights.youplus3.com | speedy-eight |
+| Sueca, Copas e King | cartas.youplus3.com | card-games |
 
     npm start    # http://localhost:3000
 

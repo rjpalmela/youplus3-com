@@ -8,13 +8,15 @@ const GAMES = {
     kind: ['Board game', 'Tabuleiro'], text: ['A property board game where everyone rolls at once. The streets, the money and the language are your own.', 'Um jogo de propriedades em que todos lançam os dados ao mesmo tempo, com as ruas, a moeda e a língua de cada um.'] },
   speedyeights: { name: 'Speedy Eights', url: 'https://speedyeights.youplus3.com/', friends: '', colour: '#22c7a9',
     kind: ['Card game', 'Cartas'], text: ['A fast card game where all four pick a card at once. Match the colour or the symbol, and be the first with none left.', 'Um jogo de cartas rápido em que os quatro escolhem ao mesmo tempo. Acerta na cor ou no símbolo e sê o primeiro sem cartas.'] },
+  cards: { name: ['Sueca, Hearts and King', 'Sueca, Copas e King'], url: 'https://cartas.youplus3.com/', friends: '', colour: '#2fa878',
+    kind: ['Classic cards', 'Cartas clássicas'], text: ['Three card games everyone knows in Portugal, round one table. Traditional rules, and you can change game without getting up.', 'Os três clássicos à mesma mesa, com as regras de sempre. Podem mudar de jogo sem ninguém se levantar.'] },
 };
 const $ = (s) => document.querySelector(s), ids = Object.keys(GAMES), still = matchMedia('(prefers-reduced-motion:reduce)').matches;
 // The page is written in one language. A Portuguese speaker on the English address moves to /pt/, unless they chose English.
 const pt = location.pathname.startsWith('/pt'), asked = new URLSearchParams(location.search).get('lang');
 if (!pt && !asked && (navigator.language || '').toLowerCase().startsWith('pt')) location.replace('/pt/' + location.hash);
 let friend = [true, true, false], game = ids.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'kart';
-const L = (en, p) => (pt ? p : en);
+const L = (en, p) => (pt ? p : en), named = (g) => (Array.isArray(g.name) ? L(...g.name) : g.name);
 const PERSON = '<svg viewBox="0 0 20 20" width="18" aria-hidden="true" fill="currentColor"><circle cx="10" cy="5.6" r="4"/><path d="M2.6 18.5c0-4.6 3-7.2 7.4-7.200s7.4 2.6 7.4 7.200z"/></svg>';
 const CHIP = '<svg viewBox="0 0 20 20" width="18" aria-hidden="true" fill="currentColor"><path fill-rule="evenodd" d="M9 1h2v3h5a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h5zM6.5 8.500v3h2v-3zm5 0v3h2v-3z"/></svg>';
 
@@ -32,9 +34,10 @@ function seats() {
   const s = $('.seats'); s.setAttribute('aria-label', L('Who sits in each seat', 'Quem ocupa cada lugar'));
   s.innerHTML = `<div class="you">${PERSON}${L('You', 'Tu')}</div>` + friend.map((f, i) => `<button type="button" data-i="${i}" aria-pressed="${f}" aria-label="${L(`Seat ${i + 2}: friend`, `Lugar ${i + 2}: amigo`)}">${f ? PERSON + L('Friend', 'Amigo') : CHIP + L('AI', 'IA')}</button>`).join('');
 }
+const title = (s) => { const n = $('#name'); n.textContent = s; n.classList.toggle('long', s.length > 16); };
 function show(first) {
   const g = GAMES[game]; document.body.dataset.game = game; $('meta[name=theme-color]').content = getComputedStyle(document.body).getPropertyValue('--c').trim();
-  $('#name').textContent = g.name; $('#text').textContent = L(...g.text);
+  title(named(g)); $('#text').textContent = L(...g.text);
   const box = $('.scenes'); let bg = box.querySelector(`[data-g=${game}]`);
   if (!bg) { bg = new Image(); bg.alt = ''; bg.dataset.g = game; bg.src = `/img/bg-${game}.webp`; box.append(bg); bg.offsetWidth; }
   const now = game; (bg.decode?.() ?? Promise.resolve()).catch(() => {}).then(() => { if (now === game) for (const b of box.children) b.classList.toggle('on', b === bg); });
@@ -46,13 +49,13 @@ function show(first) {
 function words() {
   $('#big').textContent = L('You + 3', 'Tu + 3'); $('#lang').textContent = pt ? 'English' : 'Português'; $('#lang').lang = pt ? 'en' : 'pt';
   $('#foot').textContent = L('Free, no ads, nothing to install and no personal data needed to play. This page uses no cookies or visitor statistics.', 'Grátis, sem publicidade, sem instalar nada e sem pedir dados pessoais para jogar. Esta página não usa cookies nem estatísticas de visitas.');
-  $('nav').setAttribute('aria-label', L('Games', 'Jogos')); $('nav').innerHTML = ids.map((g) => `<button type="button" data-g="${g}" style="--g:${GAMES[g].colour}"><b>${GAMES[g].name}</b><span>${L(...GAMES[g].kind)}</span></button>`).join('');
+  $('nav').setAttribute('aria-label', L('Games', 'Jogos')); $('nav').innerHTML = ids.map((g) => `<button type="button" data-g="${g}" style="--g:${GAMES[g].colour}"><b>${named(GAMES[g])}</b><span>${L(...GAMES[g].kind)}</span></button>`).join('');
   seats();
 }
 // The headline is as large as its line and the space between the logo and the characters allow.
 function fit() {
-  // Room for the longest description, so that the menu stays still when the game changes.
-  const p = $('#text'), said = p.textContent; p.style.minHeight = ''; const tall = Math.max(...ids.map((g) => { p.textContent = L(...GAMES[g].text); return p.offsetHeight; })); p.textContent = said; p.style.minHeight = tall + 'px';
+  // Room for the longest name and description, so that the menu stays still when the game changes.
+  const p = $('#text'), n = $('#name'), about = $('.about'), said = [n.textContent, p.textContent]; about.style.minHeight = ''; const tall = Math.max(...ids.map((g) => { title(named(GAMES[g])); p.textContent = L(...GAMES[g].text); return about.offsetHeight; })); title(said[0]); p.textContent = said[1]; about.style.minHeight = tall + 'px';
   const h = $('#big'), box = $('.stage'), range = document.createRange(); h.style.fontSize = '100px'; range.selectNodeContents(h);
   const wide = range.getBoundingClientRect().width, room = box.clientHeight - parseFloat(getComputedStyle(h).bottom) - $('header').offsetHeight - 14;
   h.style.fontSize = Math.max(40, Math.min((box.clientWidth * .94 / wide) * 100, room / .74)) + 'px';
