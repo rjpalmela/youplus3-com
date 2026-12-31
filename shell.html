@@ -6,13 +6,13 @@
 <!--head-->
 <meta name="theme-color" content="#ffc72e">
 <link rel="icon" href="/icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/icon-180.png">
-<link rel="preload" href="/anybody.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/you3.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/style.css">
 </head>
 <body data-game="kart">
 <header>
   <a class="logo" href="/" aria-label="You+3"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="4" y="4" width="26" height="26" rx="7"/><circle cx="47" cy="17" r="8"/><circle cx="17" cy="47" r="8"/><circle cx="47" cy="47" r="8"/></svg><span>You+3</span></a>
-  <div class="tools"><button id="auto" type="button"></button><button id="lang" type="button"></button></div>
+  <div class="tools"><button id="auto" type="button"></button><!--choose--></div>
 </header>
 <main>
   <section class="stage">
@@ -23,14 +23,14 @@
   <section class="panel">
     <div class="seats" role="group"></div>
     <div class="row">
-      <div class="about"><h2 id="name"></h2><p id="text"></p></div>
+      <div class="about"><h2 id="name"></h2><p id="text"></p><p id="note"></p></div>
       <div class="cta"><a id="play" href="https://kart.youplus3.com/"></a><p id="who" role="status"></p></div>
     </div>
   </section>
   <nav></nav>
   <!--more-->
 </main>
-<footer><p id="foot"></p><p><!--legal--></p></footer>
+<footer><p id="foot"></p><p><!--legal--></p><!--langs--></footer>
 <script type="module" src="/main.js"></script>
 </body>
 </html>

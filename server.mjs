@@ -25,7 +25,7 @@ const server = createServer(async (req, res) => {
     const path = normalize(join(root, url)); if (!path.startsWith(root + sep)) return void res.writeHead(403).end();
     const f = made.get(url) ?? await load(path), zip = f.gz && /\bgzip\b/.test(req.headers['accept-encoding'] ?? ''), body = zip ? f.gz : f.body;
     res.writeHead(200, { 'Content-Type': f.type, 'Content-Length': body.length, Vary: 'Accept-Encoding', 'Cache-Control': /webp|woff2/.test(f.type) ? 'public, max-age=86400' : 'no-cache', 'X-Content-Type-Options': 'nosniff', 'Referrer-Policy': 'strict-origin-when-cross-origin',
-      'Content-Security-Policy': "default-src 'self'; style-src 'self' 'unsafe-inline'; frame-ancestors 'none'; base-uri 'none'", ...(zip && { 'Content-Encoding': 'gzip' }) });
+      'Content-Security-Policy': "default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors " + (url === '/shared.html' ? 'https://*.youplus3.com' : "'none'") + "; base-uri 'none'", ...(zip && { 'Content-Encoding': 'gzip' }) });
     res.end(req.method === 'HEAD' ? undefined : body);
   } catch (e) { res.writeHead(e?.code === 'ENOENT' || e?.code === 'EISDIR' ? 404 : 400).end(); }
 });
