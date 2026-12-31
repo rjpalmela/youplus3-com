@@ -7,6 +7,7 @@ The front page of [youplus3.com](https://youplus3.com): browser games for one to
 | Bairro Kart | kart.youplus3.com | bairro-kart |
 | Nullfront | nullfront.youplus3.com | nullfront |
 | Blockrush | blockrush.youplus3.com | fast-monopoly |
+| Speedy Eights | speedyeights.youplus3.com | speedy-eight |
 
     npm start    # http://localhost:3000
 

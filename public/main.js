@@ -6,6 +6,8 @@ const GAMES = {
     kind: ['Strategy', 'Estratégia'], text: ['Real-time strategy in a frozen port. Build a base, send in the machines and be the last army standing.', 'Estratégia em tempo real num porto gelado. Constrói a base, envia as máquinas e sê o último exército de pé.'] },
   blockrush: { name: 'Blockrush', url: 'https://blockrush.youplus3.com/', friends: '', colour: '#ff6d56',
     kind: ['Board game', 'Tabuleiro'], text: ['A property board game where everyone rolls at once. The streets, the money and the language are your own.', 'Um jogo de propriedades em que todos lançam os dados ao mesmo tempo, com as ruas, a moeda e a língua de cada um.'] },
+  speedyeights: { name: 'Speedy Eights', url: 'https://speedyeights.youplus3.com/', friends: '', colour: '#22c7a9',
+    kind: ['Card game', 'Cartas'], text: ['A fast card game where all four pick a card at once. Match the colour or the symbol, and be the first with none left.', 'Um jogo de cartas rápido em que os quatro escolhem ao mesmo tempo. Acerta na cor ou no símbolo e sê o primeiro sem cartas.'] },
 };
 const $ = (s) => document.querySelector(s), ids = Object.keys(GAMES), still = matchMedia('(prefers-reduced-motion:reduce)').matches;
 // The page is written in one language. A Portuguese speaker on the English address moves to /pt/, unless they chose English.
