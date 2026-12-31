@@ -11,6 +11,8 @@ The front page of [youplus3.com](https://youplus3.com): browser games for one to
 
     npm start    # http://localhost:3000
 
+The terms and privacy page of the site and of every game is in `terms.mjs`, at `/terms/` and `/pt/terms/`; the games link to it. Update it, and its date, whenever a game starts to store or send something new. `CONTACT_NAME` and `CONTACT_EMAIL` (variables on Railway) are shown on it.
+
 The text of every page is in `pages.mjs`, in English and Portuguese; `server.mjs` builds the pages from it when it starts. Files are in `public/`. No build step and no dependencies. Railway deploys `main`, with `node server.mjs` as start command and `/health` as health check.
 
 ## Add a game

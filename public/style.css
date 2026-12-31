@@ -82,6 +82,16 @@ main>.stage{flex:none}
 .page .stage{height:clamp(250px,46dvh,520px)}.page .cast div{height:clamp(140px,34dvh,390px)}
 .lead{padding:clamp(28px,5vh,52px) var(--gap) clamp(32px,6vh,60px)}.lead .name{font-weight:800;font-size:18px}.lead h1{position:static;text-align:left;color:inherit;font-size:clamp(32px,5vw,72px);line-height:1;letter-spacing:-.025em;word-spacing:0;font-stretch:120%;white-space:normal;max-width:19ch;margin-top:8px;text-wrap:balance}.lead h1+p{font-size:clamp(17px,1.4vw,20px);max-width:60ch;margin-top:18px}.lead #play{display:inline-block;margin-top:26px}
 
+footer p+p{margin-top:6px}footer a{color:#fff;display:inline-block;padding:6px 0}.page footer{padding-top:14px}
+
+/* terms and privacy: for reading, so dark on white in one column */
+.terms .band{padding:calc(max(16px,env(safe-area-inset-top)) + 86px) var(--gap) 34px}.terms .band>*,.terms .text>*{max-width:44rem;margin-inline:auto}
+.terms h1{position:static;text-align:left;color:inherit;font-size:clamp(34px,5vw,60px);font-stretch:120%;line-height:1;letter-spacing:-.025em;word-spacing:0;white-space:normal}
+.terms h1+p{font-size:18px;margin-top:16px}.jump{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}.jump a{display:block;background:var(--ink);color:#fff;text-decoration:none;font-weight:700;font-size:15px;padding:10px 14px;border-radius:10px}
+.terms .text{background:#fff;color:var(--ink);padding:30px var(--gap) 80px;font:400 17px/1.6 system-ui,-apple-system,'Segoe UI',sans-serif;flex:1}.date{color:#5c5968}
+.terms section{scroll-margin-top:8px}.terms h2{font:900 clamp(25px,3.2vw,34px)/1.1 Anybody,system-ui,sans-serif;font-stretch:115%;margin-top:52px;padding-top:26px;border-top:3px solid var(--ink)}
+.terms h3{font-size:18px;line-height:1.35;margin:28px 0 4px}.text p,.text ul{margin-block:8px}.text ul{padding-left:22px}.text li{margin:8px 0}.text a{color:#4a1fc0}.terms .text :focus-visible{outline-color:var(--ink)}
+
 @media (max-width:760px){
   .page .cast div{height:22dvh}.page[data-game] .lead h1{font-size:34px}
   .stage{height:46dvh}

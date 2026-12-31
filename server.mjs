@@ -9,7 +9,7 @@ import { SITE, pages, sitemap } from './pages.mjs';
 const root = join(fileURLToPath(new URL('.', import.meta.url)), 'public'), port = Number(process.env.PORT) || 3000, cache = new Map();
 const types = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.webp': 'image/webp', '.woff2': 'font/woff2', '.txt': 'text/plain; charset=utf-8' };
 const text = (body, type) => ({ body: Buffer.from(body), type, gz: gzipSync(body) });
-const made = new Map([...pages(await readFile(new URL('shell.html', import.meta.url), 'utf8'))].map(([k, v]) => [k, text(v, types['.html'])])); made.set('/sitemap.xml', text(sitemap(), 'application/xml; charset=utf-8'));
+const made = new Map([...pages(await readFile(new URL('shell.html', import.meta.url), 'utf8'), { name: process.env.CONTACT_NAME, email: process.env.CONTACT_EMAIL })].map(([k, v]) => [k, text(v, types['.html'])])); made.set('/sitemap.xml', text(sitemap(), 'application/xml; charset=utf-8'));
 async function load(path) {
   if (cache.has(path)) return cache.get(path);
   const body = await readFile(path), type = types[extname(path)] ?? 'application/octet-stream', f = { body, type, gz: /text|svg/.test(type) ? gzipSync(body) : null };

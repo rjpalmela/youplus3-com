@@ -1,14 +1,15 @@
 // The text that search engines and players read. One entry per game, in English and Portuguese. server.mjs turns it into pages.
+import { TERMS } from './terms.mjs';
 export const SITE = 'https://youplus3.com';
 const T = {
   en: { path: '/', title: 'You+3: free browser games to play with friends, for up to 4 players', desc: 'Free multiplayer games with no ads that open in your browser: kart racing, strategy, a board game and a card game. Send a link to up to three friends, and AI takes the empty seats.',
     h2: 'Free browser games for you and up to three friends', intro: 'Pick a game, send your friends the link and play. Nothing to download, no ads and no account needed. If someone is missing, AI takes the empty seat, so two or three of you can still play a full game.',
     more: 'How to play', play: 'Play', back: 'All games', how: 'How it works', faq: 'Questions', others: 'More games for four', other: 'Português',
-    q: [['How do I play with friends?', 'Open a game, choose to play with friends and send them the link it gives you. They open it in their own browser, and up to four people can play.'], ['Can I play alone?', 'Yes. AI fills all the other seats.'], ['Do I need an account, or to install anything?', 'No. The games open in the browser. Bairro Kart has an optional sign-in, to edit your own tracks on more than one device.'], ['Do they cost anything, or show ads?', 'No. All the games are free, with no ads.'], ['Do you ask for personal data?', 'No. You can play without telling us who you are, and the games use no cookies. There is one optional exception: in Bairro Kart you can sign in with your email, only to edit your tracks on more than one device. Bairro Kart also counts visits and races as anonymous daily totals, which you can turn off in Settings. Each game has a privacy page with the details.']] },
+    q: [['How do I play with friends?', 'Open a game, choose to play with friends and send them the link it gives you. They open it in their own browser, and up to four people can play.'], ['Can I play alone?', 'Yes. AI fills all the other seats.'], ['Do I need an account, or to install anything?', 'No. The games open in the browser. Bairro Kart has an optional sign-in, to edit your own tracks on more than one device.'], ['Do they cost anything, or show ads?', 'No. All the games are free, with no ads.'], ['Do you ask for personal data?', 'No. You can play without telling us who you are, and the games use no cookies. There is one optional exception: in Bairro Kart you can sign in with your email, only to edit your tracks on more than one device. Bairro Kart also counts visits and races as anonymous daily totals, which you can turn off in Settings. The details for every game are in Terms and privacy, at the bottom of this page.']] },
   pt: { path: '/pt/', title: 'You+3: jogos grátis no browser para jogar com amigos, até 4 jogadores', desc: 'Jogos multijogador grátis e sem publicidade que abrem no browser: karts, estratégia, tabuleiro e cartas. Envia um link a até três amigos, e a IA ocupa os lugares vazios.',
     h2: 'Jogos grátis no browser para ti e até três amigos', intro: 'Escolhe um jogo, envia o link aos teus amigos e joguem. Não há nada para instalar, não há publicidade e não é preciso criar conta. Se faltar alguém, a IA ocupa o lugar vazio, por isso dois ou três também fazem um jogo completo.',
     more: 'Como se joga', play: 'Jogar', back: 'Todos os jogos', how: 'Como funciona', faq: 'Perguntas', others: 'Mais jogos para quatro', other: 'English',
-    q: [['Como jogo com os meus amigos?', 'Abre um jogo, escolhe jogar com amigos e envia-lhes o link que aparece. Cada um abre-o no seu browser, e podem jogar até quatro pessoas.'], ['Posso jogar sozinho?', 'Sim. A IA ocupa todos os outros lugares.'], ['É preciso criar conta ou instalar alguma coisa?', 'Não. Os jogos abrem no browser. No Bairro Kart podes entrar com o teu email, se quiseres editar as tuas pistas em vários dispositivos.'], ['Pago alguma coisa, ou há publicidade?', 'Não. Todos os jogos são grátis e não têm publicidade.'], ['Pedem dados pessoais?', 'Não. Podes jogar sem nos dizeres quem és, e os jogos não usam cookies. Há uma exceção opcional: no Bairro Kart podes entrar com o teu email, só para editares as tuas pistas em vários dispositivos. O Bairro Kart também conta visitas e corridas em totais diários anónimos, que podes desligar nas Definições. Cada jogo tem uma página de privacidade com os detalhes.']] },
+    q: [['Como jogo com os meus amigos?', 'Abre um jogo, escolhe jogar com amigos e envia-lhes o link que aparece. Cada um abre-o no seu browser, e podem jogar até quatro pessoas.'], ['Posso jogar sozinho?', 'Sim. A IA ocupa todos os outros lugares.'], ['É preciso criar conta ou instalar alguma coisa?', 'Não. Os jogos abrem no browser. No Bairro Kart podes entrar com o teu email, se quiseres editar as tuas pistas em vários dispositivos.'], ['Pago alguma coisa, ou há publicidade?', 'Não. Todos os jogos são grátis e não têm publicidade.'], ['Pedem dados pessoais?', 'Não. Podes jogar sem nos dizeres quem és, e os jogos não usam cookies. Há uma exceção opcional: no Bairro Kart podes entrar com o teu email, só para editares as tuas pistas em vários dispositivos. O Bairro Kart também conta visitas e corridas em totais diários anónimos, que podes desligar nas Definições. Os detalhes de todos os jogos estão em Termos e privacidade, no fundo desta página.']] },
 };
 const GAMES = [
   { id: 'kart', slug: 'bairro-kart', name: 'Bairro Kart', url: 'https://kart.youplus3.com/', genre: ['Racing', 'Corridas'],
@@ -58,27 +59,45 @@ const head = (l, g, title, desc, image) => `<title>${esc(title)}</title>
 <link rel="alternate" hreflang="en" href="${SITE + at('en', g)}"><link rel="alternate" hreflang="pt" href="${SITE + at('pt', g)}"><link rel="alternate" hreflang="x-default" href="${SITE + at('en', g)}">
 <meta property="og:type" content="website"><meta property="og:site_name" content="You+3"><meta property="og:url" content="${SITE + at(l, g)}"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:image" content="${SITE + image}"><meta name="twitter:card" content="summary_large_image">`;
 
+const LEGAL = { slug: 'terms' }, legal = (l) => `<a href="${at(l, LEGAL)}">${TERMS[l].h1}</a>`;
+const top = (l, g) => { const t = T[l], o = l === 'en' ? 'pt' : 'en'; return `<header><a class="logo" href="${t.path}" aria-label="You+3: ${t.back}"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="4" y="4" width="26" height="26" rx="7"/><circle cx="47" cy="17" r="8"/><circle cx="17" cy="47" r="8"/><circle cx="47" cy="47" r="8"/></svg><span>You+3</span></a><a id="lang" href="${at(o, g)}" lang="${o}" hreflang="${o}">${t.other}</a></header>`; };
+const links = '<link rel="icon" href="/icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/icon-180.png"><link rel="preload" href="/anybody.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/style.css">';
+/** The one terms and privacy page, for the site and every game. who: { name, email }. */
+function terms(l, who) {
+  const t = TERMS[l], mail = who.email && `<a href="mailto:${esc(who.email)}">${esc(who.email)}</a>`, contact = [who.name && esc(who.name), mail].filter(Boolean).join(', '), parts = [...t.parts, ['contact', l === 'pt' ? 'Contacto' : 'Contact', `<p>${contact ? `${t.who}: ${contact}` : t.none}</p>`]];
+  return `<!doctype html>
+<html lang="${l === 'pt' ? 'pt-PT' : 'en'}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+${head(l, LEGAL, t.title, t.desc, '/og.jpg')}
+<meta name="theme-color" content="#ffc72e">${links}
+</head><body class="terms">
+${top(l, LEGAL)}
+<main><div class="band"><h1>${t.h1}</h1><p>${t.lead}</p><ul class="jump">${parts.map(([id, name]) => `<li><a href="#${id}">${name}</a></li>`).join('')}</ul></div>
+<div class="text"><p class="date">${t.date}</p>${parts.map(([id, name, html]) => `<section id="${id}"><h2>${name}</h2>${html}</section>`).join('')}</div></main>
+</body></html>`;
+}
+
 function home(l, shell) {
   const t = T[l];
   const more = `<section class="more"><h2>${t.h2}</h2><p class="intro">${t.intro}</p><div class="games">${GAMES.map((g) => `<article class="${g.id}"><h3><a href="${at(l, g)}">${g.name}</a></h3><p>${esc(g[l].short)}</p><p><a href="${at(l, g)}" aria-label="${t.more}: ${g.name}">${t.more}</a></p></article>`).join('')}</div><div class="faq">${faq(t.q)}</div></section>`;
-  return shell.replace('<html lang="en">', `<html lang="${l === 'pt' ? 'pt-PT' : 'en'}">`).replace('<!--head-->', head(l, null, t.title, t.desc, '/og.jpg') + data({ '@type': 'WebSite', name: 'You+3', alternateName: ['YouPlus3', 'You Plus Three', 'youplus3.com'], url: SITE + '/' })).replace('<!--more-->', more);
+  return shell.replace('<html lang="en">', `<html lang="${l === 'pt' ? 'pt-PT' : 'en'}">`).replace('<!--head-->', head(l, null, t.title, t.desc, '/og.jpg') + data({ '@type': 'WebSite', name: 'You+3', alternateName: ['YouPlus3', 'You Plus Three', 'youplus3.com'], url: SITE + '/' })).replace('<!--more-->', more).replace('<!--legal-->', legal(l));
 }
 function game(l, g) {
-  const t = T[l], c = g[l], o = l === 'en' ? 'pt' : 'en';
+  const t = T[l], c = g[l];
   return `<!doctype html>
 <html lang="${l === 'pt' ? 'pt-PT' : 'en'}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 ${head(l, g, c.title, c.desc, `/img/bg-${g.id}.webp`)}
-<meta name="theme-color" content="#14131a"><link rel="icon" href="/icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/icon-180.png"><link rel="preload" href="/anybody.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/style.css">
+<meta name="theme-color" content="#14131a">${links}
 ${data({ '@type': 'VideoGame', name: g.name, url: SITE + at(l, g), description: c.desc, image: `${SITE}/img/bg-${g.id}.webp`, genre: g.genre[l === 'en' ? 0 : 1], gamePlatform: 'Web browser', applicationCategory: 'Game', operatingSystem: 'Any', playMode: ['SinglePlayer', 'MultiPlayer'], numberOfPlayers: { '@type': 'QuantitativeValue', minValue: 1, maxValue: 4 }, offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR', availability: 'https://schema.org/InStock' } })}
 </head><body class="page" data-game="${g.id}">
-<header><a class="logo" href="${t.path}" aria-label="You+3: ${t.back}"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="4" y="4" width="26" height="26" rx="7"/><circle cx="47" cy="17" r="8"/><circle cx="17" cy="47" r="8"/><circle cx="47" cy="47" r="8"/></svg><span>You+3</span></a><a id="lang" href="${at(o, g)}" lang="${o}" hreflang="${o}">${t.other}</a></header>
+${top(l, g)}
 <main><div class="stage"><div class="scenes"><img class="on" data-g="${g.id}" src="/img/bg-${g.id}.webp" alt="${esc(`${g.name}: ${c.short}`)}" width="1920" height="1080"></div><div class="cast" aria-hidden="true">${[0, 1, 2, 3].map((i) => `<div><img src="/img/${g.id}-${i}.webp" alt=""></div>`).join('')}</div></div>
 <section class="panel lead"><p class="name">${g.name}</p><h1>${esc(c.h1)}</h1><p>${esc(c.lead)}</p><a id="play" href="${g.url}">${t.play}</a></section>
 <section class="more"><h2>${t.how}</h2><div class="faq">${faq(c.parts)}</div><h2>${t.faq}</h2><div class="faq">${faq(c.q)}</div><h2>${t.others}</h2><div class="games">${GAMES.filter((x) => x !== g).map((x) => `<article class="${x.id}"><h3><a href="${at(l, x)}">${x.name}</a></h3><p>${esc(x[l].short)}</p></article>`).join('')}</div></section></main>
+<footer><p>${legal(l)}</p></footer>
 </body></html>`;
 }
 /** Every page of the site, by address. */
-export function pages(shell) {
-  const m = new Map(); for (const l of ['en', 'pt']) { m.set(at(l), home(l, shell)); for (const g of GAMES) m.set(at(l, g), game(l, g)); } return m;
+export function pages(shell, who = {}) {
+  const m = new Map(); for (const l of ['en', 'pt']) { m.set(at(l), home(l, shell)); m.set(at(l, LEGAL), terms(l, who)); for (const g of GAMES) m.set(at(l, g), game(l, g)); } return m;
 }
 export const sitemap = () => `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${[null, ...GAMES].flatMap((g) => ['en', 'pt'].map((l) => `<url><loc>${SITE + at(l, g)}</loc>${['en', 'pt'].map((x) => `<xhtml:link rel="alternate" hreflang="${x}" href="${SITE + at(x, g)}"/>`).join('')}</url>`)).join('\n')}\n${GAMES.map((g) => `<url><loc>${g.url}</loc></url>`).join('\n')}\n</urlset>\n`;
