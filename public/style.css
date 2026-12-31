@@ -11,6 +11,8 @@ header{position:absolute;z-index:5;inset:0 0 auto;display:flex;justify-content:s
 .logo{display:flex;align-items:center;gap:10px;background:#fff;color:var(--ink);text-decoration:none;font-weight:850;font-stretch:115%;font-size:18px;padding:8px 16px 8px 9px;border-radius:12px}
 .logo svg{width:26px;fill:var(--ink)}
 #lang{background:#fff;color:var(--ink);border:0;display:flex;align-items:center;text-decoration:none;border-radius:12px;font-weight:700;padding:0 16px;height:42px}
+.tools{display:flex;gap:8px}
+#auto{background:#fff;color:var(--ink);border:0;border-radius:12px;width:42px;height:42px;display:grid;place-items:center;padding:0}
 header :focus-visible{outline-color:#fff;box-shadow:0 0 0 6px var(--ink)}
 
 main{flex:1;display:flex;flex-direction:column}
@@ -55,6 +57,12 @@ nav button+button{padding-left:clamp(12px,2vw,28px)}
 nav b{display:block;font-weight:800;font-stretch:112%;font-size:clamp(15px,1.7vw,23px);line-height:1.15}
 nav span{color:#b9b6c6;font-size:15px}
 nav button:hover{background:#24222e}nav button[aria-current=true]{border-top-color:var(--g)}
+/* The games take turns: the line above the current one fills in 10 s, and main.js moves on when it is full. */
+nav button{position:relative}
+.auto nav button[aria-current=true]{border-top-color:color-mix(in srgb,var(--g) 32%,var(--ink))}
+.auto nav button[aria-current=true]::before{content:'';position:absolute;inset:-6px 0 auto;height:6px;background:#fff;transform-origin:0 0;animation:turn 10s linear both}
+.auto.hold nav button::before{animation-play-state:paused!important}
+@keyframes turn{from{transform:scaleX(0)}}
 nav :focus-visible,footer :focus-visible{outline-color:#fff;outline-offset:-5px}
 footer{background:var(--ink);color:#b9b6c6;font-size:14px;padding:4px var(--gap) max(20px,env(safe-area-inset-bottom))}
 

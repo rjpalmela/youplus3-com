@@ -21,7 +21,8 @@ $('.cast').innerHTML = [0, 1, 2, 3].map((i) => `<div style="--i:${3 - i}"><img a
 
 function party() {
   const n = friend.filter(Boolean).length, ai = 3 - n, f = n && L(n > 1 ? `${n} friends` : '1 friend', n > 1 ? `${n} amigos` : '1 amigo'), a = ai && L(`${ai} AI`, `${ai} IA`);
-  $('#who').textContent = f && a ? L(`You, ${f} and ${a}`, `Tu, ${f} e ${a}`) : L(`You and ${f || a}`, `Tu e ${f || a}`);
+  const who = f && a ? L(`You, ${f} and ${a}`, `Tu, ${f} e ${a}`) : L(`You and ${f || a}`, `Tu e ${f || a}`);
+  if ($('#who').textContent !== who) $('#who').textContent = who; // screen readers announce it, so only when it changes
   $('#play').href = GAMES[game].url + (n ? GAMES[game].friends : ''); $('#play').textContent = n ? L('Play with friends', 'Jogar com amigos') : L('Play now', 'Jogar já');
   document.querySelectorAll('.cast div').forEach((d, i) => d.classList.toggle('ai', i > 0 && !friend[i - 1]));
 }
@@ -48,17 +49,38 @@ function words() {
 }
 // The headline is as large as its line and the space between the logo and the characters allow.
 function fit() {
+  // Room for the longest description, so that the menu stays still when the game changes.
+  const p = $('#text'), said = p.textContent; p.style.minHeight = ''; const tall = Math.max(...ids.map((g) => { p.textContent = L(...GAMES[g].text); return p.offsetHeight; })); p.textContent = said; p.style.minHeight = tall + 'px';
   const h = $('#big'), box = $('.stage'), range = document.createRange(); h.style.fontSize = '100px'; range.selectNodeContents(h);
   const wide = range.getBoundingClientRect().width, room = box.clientHeight - parseFloat(getComputedStyle(h).bottom) - $('header').offsetHeight - 14;
   h.style.fontSize = Math.max(40, Math.min((box.clientWidth * .94 / wide) * 100, room / .74)) + 'px';
 }
+// The games take turns on the stage until someone picks a game or a seat. The clock is the line in the menu (style.css).
+const wait = new Set(), hold = (why, on) => { wait[on ? 'add' : 'delete'](why); document.body.classList.toggle('hold', wait.size > 0); };
+const PAUSE = '<svg viewBox="0 0 20 20" width="18" aria-hidden="true" fill="currentColor"><path d="M4 3h4.500v14H4zm7.500 0H16v14h-4.500z"/></svg>', PLAY = '<svg viewBox="0 0 20 20" width="18" aria-hidden="true" fill="currentColor"><path d="M5 2.500v15l12-7.500z"/></svg>';
+function turns(on) {
+  document.body.classList.toggle('auto', on); const b = $('#auto'), t = on ? L('Stop switching games', 'Parar de mudar de jogo') : L('Switch games automatically', 'Mudar de jogo automaticamente');
+  b.innerHTML = on ? PAUSE : PLAY; b.title = t; b.setAttribute('aria-label', t); if (on) preload();
+}
+const after = () => ids[(ids.indexOf(game) + 1) % ids.length];
+function preload() { const g = after(); for (const s of [`bg-${g}`, 0, 1, 2, 3]) new Image().src = `/img/${typeof s === 'string' ? s : `${g}-${s}`}.webp`; }
+$('nav').addEventListener('animationend', (e) => { if (e.animationName !== 'turn') return; game = after(); show(); preload(); });
+$('#auto').onclick = () => turns(!document.body.classList.contains('auto'));
+// It waits while someone is about to press something, has scrolled down to read, or is in another tab.
+for (const s of ['.seats', '.cta', 'nav']) {
+  const el = $(s); el.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') hold(s, true); }); el.addEventListener('pointerleave', () => hold(s, false));
+  el.addEventListener('focusin', (e) => { if (e.target.matches(':focus-visible')) hold(s + 'key', true); }); el.addEventListener('focusout', () => hold(s + 'key', false));
+}
+document.addEventListener('visibilitychange', () => hold('tab', document.hidden)); hold('tab', document.hidden);
+new IntersectionObserver(([e]) => hold('scroll', e.intersectionRatio < .4), { threshold: .4 }).observe($('.stage'));
+
 const pick = (g) => { if (g === game) return; game = g; history.replaceState(null, '', '#' + g); show(); };
 
 $('.seats').onclick = (e) => {
-  const b = e.target.closest('button'); if (!b) return; const i = +b.dataset.i; friend[i] = !friend[i]; seats(); party(); $(`.seats [data-i="${i}"]`).focus({ preventScroll: true });
+  const b = e.target.closest('button'); if (!b) return; turns(false); const i = +b.dataset.i; friend[i] = !friend[i]; seats(); party(); $(`.seats [data-i="${i}"]`).focus({ preventScroll: true });
   const d = $('.cast').children[i + 1]; $('.cast').classList.remove('in'); d.classList.remove('hop'); d.offsetWidth; d.classList.add('hop');
 };
-$('nav').onclick = (e) => { const b = e.target.closest('button'); if (b) { pick(b.dataset.g); if (scrollY > 0) scrollTo({ top: 0, behavior: still ? 'auto' : 'smooth' }); } };
+$('nav').onclick = (e) => { const b = e.target.closest('button'); if (b) { turns(false); pick(b.dataset.g); if (scrollY > 0) scrollTo({ top: 0, behavior: still ? 'auto' : 'smooth' }); } };
 $('#lang').onclick = () => { location.href = (pt ? '/?lang=en#' : '/pt/#') + game; };
-addEventListener('hashchange', () => { const g = location.hash.slice(1); if (ids.includes(g)) pick(g); });
-words(); show(true); fit(); document.fonts.ready.then(fit); addEventListener('resize', fit);
+addEventListener('hashchange', () => { const g = location.hash.slice(1); if (ids.includes(g)) { turns(false); pick(g); } });
+words(); show(true); turns(!still); fit(); document.fonts.ready.then(fit); addEventListener('resize', fit);
