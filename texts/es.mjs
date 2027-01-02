@@ -1,6 +1,6 @@
 export const site = {
   lang: 'Idioma',
-  title: 'You+3: juegos gratis en el navegador para jugar con amigos, hasta 4 jugadores',
+  title: 'You+3: juegos gratis en el navegador para jugar con amigos',
   desc: 'Juegos multijugador gratis y sin publicidad que se abren en el navegador: karts, estrategia, tablero y cartas. Envía un enlace a un máximo de tres amigos, y la IA ocupa los sitios vacíos.',
   h2: 'Juegos gratis en el navegador para ti y hasta tres amigos',
   intro: 'Elige un juego, envía el enlace a tus amigos y a jugar. No hay nada que instalar, no hay publicidad y no hace falta crear una cuenta. Si falta alguien, la IA ocupa el sitio vacío, así que dos o tres también podéis jugar una partida completa.',
@@ -45,7 +45,7 @@ export const games = {
       ['Tus calles y tu moneda', 'Amigos de países distintos comparten el mismo tablero, pero cada uno ve las calles, la moneda y el idioma del suyo. El juego habla seis idiomas.'],
       ['Una mesa para cuatro', 'Abre una mesa y envía la invitación a un máximo de tres amigos. La IA ocupa las sillas vacías.'],
     ],
-    q: [['¿Cuánto dura una partida?', 'Eliges el número de rondas antes de empezar, o jugáis hasta que solo quede uno.'], ['¿Funciona en el móvil?', 'Sí. Ponlo en horizontal cuando empiece la partida.'], ['¿Y si alguien tiene que irse?', 'Puedes salir en cualquier momento. La IA juega por ti, y puedes volver.']],
+    q: [['¿Se parece al Monopoly?', 'En parte. También se compran calles, se construyen casas y se cobran alquileres, pero aquí todos tiran los dados y juegan a la vez. Blockrush es un juego independiente. Monopoly es una marca de Hasbro, que no tiene relación con Blockrush.'], ['¿Cuánto dura una partida?', 'Eliges el número de rondas antes de empezar, o jugáis hasta que solo quede uno.'], ['¿Funciona en el móvil?', 'Sí. Ponlo en horizontal cuando empiece la partida.'], ['¿Y si alguien tiene que irse?', 'Puedes salir en cualquier momento. La IA juega por ti, y puedes volver.']],
   },
   speedyeights: {
     genre: 'Juego de cartas', title: 'Speedy Eights: juego de cartas online gratis en el que todos juegan a la vez', desc: 'Un juego de cartas de la familia del Crazy Eights (ocho loco) sin esperar tu turno: los cuatro jugadores eligen carta al mismo tiempo. Gratis y sin publicidad, en el navegador.', h1: 'El juego de cartas en el que los cuatro jugáis a la vez', short: 'Acierta el color o el símbolo y quédate sin cartas. Todos eligen carta al mismo tiempo.',
@@ -56,7 +56,7 @@ export const games = {
       ['Cuidado con los +2 y los +4', 'Se suman y caen sobre el siguiente jugador que no haya jugado ninguno. Cuando te quede una sola carta, di «¡Última carta!» a tiempo, o robas dos.'],
       ['Una mesa para cuatro', 'Abre una mesa y envía la invitación a un máximo de tres amigos. La IA ocupa los sitios vacíos.'],
     ],
-    q: [['¿También se puede jugar por turnos?', 'Sí. Elige el modo Clásico en la mesa y jugáis de uno en uno.'], ['¿Cuánto dura una partida?', 'Eliges 1, 3, 5 o 10 manos antes de empezar. Si hay empate en el primer puesto, se juega una más.'], ['¿Funciona en el móvil?', 'Sí. Ponlo en horizontal cuando empiece la partida.'], ['¿Y si alguien pierde la conexión?', 'La partida sigue con ese sitio en piloto automático, y puede volver a ocuparlo.']],
+    q: [['¿Se parece al UNO?', 'Sí, los dos son de la familia del Crazy Eights (ocho loco): se sigue el color o el símbolo, y hay cartas de saltar, cambiar de sentido, +2 y +4. La diferencia es que todos eligen carta a la vez. Speedy Eights es un juego independiente. UNO es una marca de Mattel, que no tiene relación con este juego.'], ['¿También se puede jugar por turnos?', 'Sí. Elige el modo Clásico en la mesa y jugáis de uno en uno.'], ['¿Cuánto dura una partida?', 'Eliges 1, 3, 5 o 10 manos antes de empezar. Si hay empate en el primer puesto, se juega una más.'], ['¿Funciona en el móvil?', 'Sí. Ponlo en horizontal cuando empiece la partida.'], ['¿Y si alguien pierde la conexión?', 'La partida sigue con ese sitio en piloto automático, y puede volver a ocuparlo.']],
   },
   cards: {
     genre: 'Juego de cartas', title: 'Last Trick: Sueca, Corazones y King online, gratis, hasta 4 jugadores', desc: 'Juega a la Sueca, a Corazones y al King online con hasta tres amigos, con las reglas tradicionales. La IA ocupa los sitios vacíos. Gratis y sin publicidad, en el navegador.', h1: 'Tres juegos de cartas clásicos en la misma mesa', short: 'Sueca, Corazones y King portugués, con las reglas de siempre, en una misma mesa.',

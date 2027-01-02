@@ -1,6 +1,6 @@
 export const site = {
   lang: 'Sprache',
-  title: 'You+3: kostenlose Browserspiele mit Freunden, für bis zu 4 Spieler',
+  title: 'You+3: kostenlose Browserspiele mit Freunden',
   desc: 'Kostenlose Mehrspieler-Spiele ohne Werbung, direkt im Browser: Kartrennen, Strategie, Brettspiel und Kartenspiele. Schick bis zu drei Freunden einen Link, und die KI übernimmt die leeren Plätze.',
   h2: 'Kostenlose Browserspiele für dich und bis zu drei Freunde',
   intro: 'Such dir ein Spiel aus, schick deinen Freunden den Link und spielt los. Nichts zu installieren, keine Werbung und kein Konto nötig. Fehlt jemand, übernimmt die KI den leeren Platz. So könnt ihr auch zu zweit oder zu dritt eine volle Partie spielen.',
@@ -45,7 +45,7 @@ export const games = {
       ['Deine Straßen, deine Währung', 'Freunde in verschiedenen Ländern teilen sich ein Brett, aber jeder sieht Straßen, Währung und Sprache von zu Hause. Das Spiel spricht sechs Sprachen.'],
       ['Ein Tisch für vier', 'Öffne einen Tisch und schick die Einladung an bis zu drei Freunde. Die KI übernimmt die leeren Stühle.'],
     ],
-    q: [['Wie lange dauert ein Spiel?', 'Du wählst vor dem Start die Zahl der Runden, oder ihr spielt, bis nur noch einer übrig ist.'], ['Läuft es auf dem Handy?', 'Ja. Dreh es quer, wenn das Spiel beginnt.'], ['Was, wenn jemand gehen muss?', 'Du kannst jederzeit gehen. Die KI spielt für dich weiter, und du kannst zurückkommen.']],
+    q: [['Ist es wie Monopoly?', 'Zum Teil. Auch hier kauft man Straßen, baut Häuser und kassiert Miete, aber alle würfeln und spielen gleichzeitig. Blockrush ist ein unabhängiges Spiel. Monopoly ist eine Marke von Hasbro. Hasbro steht in keiner Verbindung zu Blockrush.'], ['Wie lange dauert ein Spiel?', 'Du wählst vor dem Start die Zahl der Runden, oder ihr spielt, bis nur noch einer übrig ist.'], ['Läuft es auf dem Handy?', 'Ja. Dreh es quer, wenn das Spiel beginnt.'], ['Was, wenn jemand gehen muss?', 'Du kannst jederzeit gehen. Die KI spielt für dich weiter, und du kannst zurückkommen.']],
   },
   speedyeights: {
     genre: 'Kartenspiel', title: 'Speedy Eights: kostenloses Online-Kartenspiel, bei dem alle gleichzeitig spielen', desc: 'Ein Kartenspiel aus der Familie von Mau-Mau und Crazy Eights, ohne Warten: Alle vier wählen ihre Karte gleichzeitig. Kostenlos und ohne Werbung, im Browser.', h1: 'Das Kartenspiel, bei dem ihr alle vier gleichzeitig spielt', short: 'Bediene Farbe oder Symbol und werde deine Karten los. Alle wählen gleichzeitig.',
@@ -56,7 +56,7 @@ export const games = {
       ['Vorsicht vor +2 und +4', 'Sie summieren sich und treffen den Nächsten, der keine gespielt hat. Hast du nur noch eine Karte, sag rechtzeitig „Letzte Karte!“, sonst ziehst du zwei.'],
       ['Ein Tisch für vier', 'Öffne einen Tisch und schick die Einladung an bis zu drei Freunde. Die KI übernimmt die leeren Plätze.'],
     ],
-    q: [['Können wir auch der Reihe nach spielen?', 'Ja. Wählt am Tisch den Modus Klassisch, dann spielt einer nach dem anderen.'], ['Wie lange dauert ein Spiel?', 'Du wählst vor dem Start 1, 3, 5 oder 10 Runden. Bei Gleichstand an der Spitze gibt es eine mehr.'], ['Läuft es auf dem Handy?', 'Ja. Dreh es quer, wenn das Spiel beginnt.'], ['Was, wenn jemand die Verbindung verliert?', 'Das Spiel geht mit diesem Platz im Autopilot weiter, und man kann ihn wieder übernehmen.']],
+    q: [['Ist es wie UNO?', 'Ja, beide gehören zur Familie von Mau-Mau und Crazy Eights: Man bedient Farbe oder Symbol, und es gibt Karten zum Aussetzen, für den Richtungswechsel, +2 und +4. Der Unterschied: Alle wählen ihre Karte gleichzeitig. Speedy Eights ist ein unabhängiges Spiel. UNO ist eine Marke von Mattel. Mattel steht in keiner Verbindung zu diesem Spiel.'], ['Können wir auch der Reihe nach spielen?', 'Ja. Wählt am Tisch den Modus Klassisch, dann spielt einer nach dem anderen.'], ['Wie lange dauert ein Spiel?', 'Du wählst vor dem Start 1, 3, 5 oder 10 Runden. Bei Gleichstand an der Spitze gibt es eine mehr.'], ['Läuft es auf dem Handy?', 'Ja. Dreh es quer, wenn das Spiel beginnt.'], ['Was, wenn jemand die Verbindung verliert?', 'Das Spiel geht mit diesem Platz im Autopilot weiter, und man kann ihn wieder übernehmen.']],
   },
   cards: {
     genre: 'Kartenspiel', title: 'Last Trick: Sueca, Hearts und King online, kostenlos, für bis zu 4', desc: 'Spiele Sueca, Hearts und King online mit bis zu drei Freunden, nach den traditionellen Regeln. Die KI übernimmt die leeren Plätze. Kostenlos und ohne Werbung, im Browser.', h1: 'Drei klassische Kartenspiele an einem Tisch', short: 'Sueca, Hearts und das portugiesische King nach traditionellen Regeln, an einem Tisch.',
