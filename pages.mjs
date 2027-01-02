@@ -9,12 +9,14 @@ export const SITE = 'https://youplus3.com';
 const TEXT = { en, pt, fr, de, es, it }, LANGS = Object.keys(TEXT), NAME = { pt: 'Português', en: 'English', fr: 'Français', de: 'Deutsch', es: 'Español', it: 'Italiano' };
 const T = Object.fromEntries(LANGS.map((l) => [l, { path: l === 'en' ? '/' : `/${l}/`, ...TEXT[l].site }])), TERMS = Object.fromEntries(LANGS.map((l) => [l, TEXT[l].terms]));
 const html = (l) => `<html lang="${l === 'pt' ? 'pt-PT' : l}">`;
+// The day the text of the front page last changed, and of each game's page: lastmod in the sitemap. Keep them true, or Google ignores them.
+const UPDATED = '2027-01-02';
 const GAMES = [
-  { id: 'kart', slug: 'bairro-kart', name: 'Bairro Kart', url: 'https://kart.youplus3.com/' },
-  { id: 'nullfront', slug: 'nullfront', name: 'Nullfront', url: 'https://nullfront.youplus3.com/' },
-  { id: 'blockrush', slug: 'blockrush', name: 'Blockrush', url: 'https://blockrush.youplus3.com/' },
-  { id: 'speedyeights', slug: 'speedy-eights', name: 'Speedy Eights', url: 'https://speedyeights.youplus3.com/' },
-  { id: 'cards', slug: 'sueca-copas-king', name: 'Last Trick', url: 'https://cartas.youplus3.com/' },
+  { id: 'kart', updated: '2026-12-31', slug: 'bairro-kart', name: 'Bairro Kart', url: 'https://kart.youplus3.com/' },
+  { id: 'nullfront', updated: '2026-12-31', slug: 'nullfront', name: 'Nullfront', url: 'https://nullfront.youplus3.com/' },
+  { id: 'blockrush', updated: '2027-01-02', slug: 'blockrush', name: 'Blockrush', url: 'https://blockrush.youplus3.com/' },
+  { id: 'speedyeights', updated: '2027-01-02', slug: 'speedy-eights', name: 'Speedy Eights', url: 'https://speedyeights.youplus3.com/' },
+  { id: 'cards', updated: '2026-12-31', slug: 'sueca-copas-king', name: 'Last Trick', url: 'https://cartas.youplus3.com/' },
 ].map((g) => ({ ...g, ...Object.fromEntries(LANGS.map((l) => [l, TEXT[l].games[g.id]])) }));
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
 const at = (l, g) => T[l].path + (g ? g.slug + '/' : '');
@@ -31,7 +33,7 @@ const LEGAL = { slug: 'terms' }, legal = (l) => `<a href="${at(l, LEGAL)}">${TER
 const choose = (l, g) => `<select id="lang" aria-label="${T[l].lang}">${Object.keys(NAME).map((x) => `<option value="${at(x, g)}" lang="${x}"${x === l ? ' selected' : ''}>${NAME[x]}</option>`).join('')}</select>`;
 const langs = (l, g) => `<p class="langs">${Object.keys(NAME).filter((x) => x !== l).map((x) => `<a href="${at(x, g)}" lang="${x}" hreflang="${x}">${NAME[x]}</a>`).join(' ')}</p>`;
 const top = (l, g) => { const t = T[l]; return `<header><a class="logo" href="${t.path}" aria-label="You+3: ${t.back}"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="4" y="4" width="26" height="26" rx="7"/><circle cx="47" cy="17" r="8"/><circle cx="17" cy="47" r="8"/><circle cx="47" cy="47" r="8"/></svg><span>You+3</span></a>${choose(l, g)}</header>`; };
-const links = '<link rel="icon" href="/icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/icon-180.png"><link rel="preload" href="/you3.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/style.css"><script type="module" src="/lang.js"></script>';
+const links = '<link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192"><link rel="icon" href="/icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/icon-180.png"><link rel="preload" href="/you3.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/style.css"><script type="module" src="/lang.js"></script>';
 /** The one terms and privacy page, for the site and every game. who: { name, email }. */
 function terms(l, who) {
   const t = TERMS[l], mail = who.email && `<a href="mailto:${esc(who.email)}">${esc(who.email)}</a>`, contact = [who.name && esc(who.name), mail].filter(Boolean).join(', '), parts = [...t.parts, ['contact', t.contact, `<p>${contact ? `${t.who}: ${contact}` : t.none}</p>`]];
@@ -71,4 +73,4 @@ ${top(l, g)}
 export function pages(shell, who = {}) {
   const m = new Map(); for (const l of LANGS) { m.set(at(l), home(l, shell)); m.set(at(l, LEGAL), terms(l, who)); for (const g of GAMES) m.set(at(l, g), game(l, g)); } return m;
 }
-export const sitemap = () => `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${[null, ...GAMES].flatMap((g) => LANGS.map((l) => `<url><loc>${SITE + at(l, g)}</loc>${LANGS.map((x) => `<xhtml:link rel="alternate" hreflang="${x}" href="${SITE + at(x, g)}"/>`).join('')}</url>`)).join('\n')}\n${GAMES.map((g) => `<url><loc>${g.url}</loc></url>`).join('\n')}\n</urlset>\n`;
+export const sitemap = () => `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${[null, ...GAMES].flatMap((g) => LANGS.map((l) => `<url><loc>${SITE + at(l, g)}</loc><lastmod>${g ? g.updated : UPDATED}</lastmod>${LANGS.map((x) => `<xhtml:link rel="alternate" hreflang="${x}" href="${SITE + at(x, g)}"/>`).join('')}</url>`)).join('\n')}\n${GAMES.map((g) => `<url><loc>${g.url}</loc></url>`).join('\n')}\n</urlset>\n`;

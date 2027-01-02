@@ -1,6 +1,6 @@
 export const site = {
   lang: 'Langue',
-  title: 'You+3 : jeux gratuits dans le navigateur à jouer entre amis, jusqu’à 4 joueurs',
+  title: 'You+3 : jeux gratuits dans le navigateur à jouer entre amis',
   desc: 'Des jeux multijoueurs gratuits et sans publicité qui s’ouvrent dans le navigateur : karting, stratégie, plateau et cartes. Envoie un lien à trois amis au plus, et l’IA prend les places vides.',
   h2: 'Des jeux gratuits dans le navigateur pour toi et jusqu’à trois amis',
   intro: 'Choisis un jeu, envoie le lien à tes amis et jouez. Rien à installer, pas de publicité et pas de compte à créer. S’il manque quelqu’un, l’IA prend la place vide : à deux ou trois, vous faites aussi une partie complète.',
@@ -45,7 +45,7 @@ export const games = {
       ['Tes rues et ta monnaie', 'Des amis de pays différents partagent le même plateau, mais chacun voit les rues, la monnaie et la langue de chez lui. Le jeu parle six langues.'],
       ['Une table pour quatre', 'Ouvre une table et envoie l’invitation à trois amis au plus. L’IA prend les chaises vides.'],
     ],
-    q: [['Combien de temps dure une partie ?', 'Tu choisis le nombre de tours avant de commencer, ou vous jouez jusqu’au dernier.'], ['Ça marche sur téléphone ?', 'Oui. Tourne-le à l’horizontale quand la partie commence.'], ['Et si quelqu’un doit partir ?', 'Tu peux partir à tout moment. L’IA joue à ta place, et tu peux revenir.']],
+    q: [['Est-ce que ça ressemble au Monopoly ?', 'En partie. On achète aussi des rues, on construit des maisons et on touche des loyers, mais ici tout le monde lance les dés et joue en même temps. Blockrush est un jeu indépendant. Monopoly est une marque de Hasbro, qui n’a aucun lien avec Blockrush.'], ['Combien de temps dure une partie ?', 'Tu choisis le nombre de tours avant de commencer, ou vous jouez jusqu’au dernier.'], ['Ça marche sur téléphone ?', 'Oui. Tourne-le à l’horizontale quand la partie commence.'], ['Et si quelqu’un doit partir ?', 'Tu peux partir à tout moment. L’IA joue à ta place, et tu peux revenir.']],
   },
   speedyeights: {
     genre: 'Jeu de cartes', title: 'Speedy Eights : jeu de cartes en ligne gratuit où tout le monde joue en même temps', desc: 'Un jeu de cartes de la famille du 8 américain, sans attendre son tour : les quatre joueurs choisissent une carte en même temps. Gratuit et sans publicité, dans le navigateur.', h1: 'Le jeu de cartes où vous jouez à quatre en même temps', short: 'Suis la couleur ou le symbole et vide ta main. Tout le monde choisit sa carte en même temps.',
@@ -56,7 +56,7 @@ export const games = {
       ['Attention aux +2 et aux +4', 'Ils s’additionnent et tombent sur le prochain joueur qui n’en a pas joué. Quand il ne te reste qu’une carte, annonce « Dernière carte ! » à temps, ou tu en pioches deux.'],
       ['Une table pour quatre', 'Ouvre une table et envoie l’invitation à trois amis au plus. L’IA prend les places vides.'],
     ],
-    q: [['Peut-on jouer chacun son tour ?', 'Oui. Choisis le mode Classique à la table, et vous jouez l’un après l’autre.'], ['Combien de temps dure une partie ?', 'Tu choisis 1, 3, 5 ou 10 manches avant de commencer. En cas d’égalité en tête, il y en a une de plus.'], ['Ça marche sur téléphone ?', 'Oui. Tourne-le à l’horizontale quand la partie commence.'], ['Et si quelqu’un perd la connexion ?', 'La partie continue avec sa place en pilote automatique, et il peut la reprendre.']],
+    q: [['Est-ce que ça ressemble au UNO ?', 'Oui, les deux sont de la famille du 8 américain : on suit la couleur ou le symbole, et il y a des cartes pour passer, changer de sens, +2 et +4. La différence, c’est que tout le monde choisit sa carte en même temps. Speedy Eights est un jeu indépendant. UNO est une marque de Mattel, qui n’a aucun lien avec ce jeu.'], ['Peut-on jouer chacun son tour ?', 'Oui. Choisis le mode Classique à la table, et vous jouez l’un après l’autre.'], ['Combien de temps dure une partie ?', 'Tu choisis 1, 3, 5 ou 10 manches avant de commencer. En cas d’égalité en tête, il y en a une de plus.'], ['Ça marche sur téléphone ?', 'Oui. Tourne-le à l’horizontale quand la partie commence.'], ['Et si quelqu’un perd la connexion ?', 'La partie continue avec sa place en pilote automatique, et il peut la reprendre.']],
   },
   cards: {
     genre: 'Jeu de cartes', title: 'Last Trick : Sueca, Hearts et King en ligne, gratuit, jusqu’à 4 joueurs', desc: 'Joue à la Sueca, à Hearts (la Dame de pique) et au King en ligne avec jusqu’à trois amis, selon les règles traditionnelles. L’IA prend les places vides. Gratuit et sans publicité, dans le navigateur.', h1: 'Trois jeux de cartes classiques à la même table', short: 'Sueca, Hearts et King portugais, avec les règles traditionnelles, autour d’une même table.',

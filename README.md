@@ -32,4 +32,4 @@ In every game, `?friends` opens a room or table straight away. The pictures are 
 
 ## Search engines
 
-Each game has a page in each language, listed in `/sitemap.xml`. Google reads the sitemap through Search Console. After each deploy the server tells Bing and others through IndexNow; the key is the `.txt` file in `public/`.
+Each game has a page in each language, listed in `/sitemap.xml`. When a page's text changes, change its date too: `UPDATED` (front page) or `updated` (game) in `pages.mjs`. Google reads the sitemap through Search Console. After each deploy the server tells Bing and others through IndexNow; the key is the `.txt` file in `public/`.

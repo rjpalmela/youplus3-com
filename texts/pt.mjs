@@ -1,6 +1,6 @@
 export const site = {
   lang: 'Língua',
-  title: 'You+3: jogos grátis no browser para jogar com amigos, até 4 jogadores',
+  title: 'You+3: jogos grátis no browser para jogar com amigos',
   desc: 'Jogos multijogador grátis e sem publicidade que abrem no browser: karts, estratégia, tabuleiro e cartas. Envia um link a até três amigos, e a IA ocupa os lugares vazios.',
   h2: 'Jogos grátis no browser para ti e até três amigos',
   intro: 'Escolhe um jogo, envia o link aos teus amigos e joguem. Não há nada para instalar, não há publicidade e não é preciso criar conta. Se faltar alguém, a IA ocupa o lugar vazio, por isso dois ou três também fazem um jogo completo.',
@@ -71,6 +71,7 @@ export const games = {
       ['Uma mesa para quatro', 'Abre uma mesa e envia o convite a até três amigos. A IA ocupa as cadeiras vazias.'],
     ],
     q: [
+      ['É parecido com o Monopólio?', 'Em parte. Também se compram ruas, constroem casas e recebem rendas, mas aqui todos lançam os dados e jogam ao mesmo tempo. O Blockrush é um jogo independente. Monopólio (Monopoly) é uma marca da Hasbro, que não tem ligação ao Blockrush.'],
       ['Quanto tempo dura um jogo?', 'Escolhes o número de rondas antes de começar, ou jogas até só restar um.'],
       ['Funciona no telemóvel?', 'Sim. Deita-o quando o jogo começar.'],
       ['E se alguém tiver de sair?', 'Podes sair a qualquer momento. A IA joga por ti, e podes voltar.'],
@@ -90,6 +91,7 @@ export const games = {
       ['Uma mesa para quatro', 'Abre uma mesa e envia o convite a até três amigos. A IA ocupa os lugares vazios.'],
     ],
     q: [
+      ['É parecido com o UNO?', 'Sim, são ambos da família do Crazy Eights (oitos malucos): acerta-se na cor ou no símbolo, e há cartas de Saltar, Inverter, +2 e +4. A diferença é que todos escolhem a carta ao mesmo tempo. O Speedy Eights é um jogo independente. UNO é uma marca da Mattel, que não tem ligação a este jogo.'],
       ['Também se pode jogar por turnos?', 'Sim. Escolhe o modo Clássico na mesa e joga um de cada vez.'],
       ['Quanto tempo dura um jogo?', 'Escolhes 1, 3, 5 ou 10 mãos antes de começar. Se o primeiro lugar ficar empatado, joga-se mais uma.'],
       ['Funciona no telemóvel?', 'Sim. Deita-o quando o jogo começar.'],

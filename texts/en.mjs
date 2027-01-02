@@ -3,7 +3,7 @@
 // whenever a game starts to store or send something new. The contact comes from CONTACT_NAME and CONTACT_EMAIL on Railway.
 export const site = {
   lang: 'Language',
-  title: 'You+3: free browser games to play with friends, for up to 4 players',
+  title: 'You+3: free browser games to play with friends',
   desc: 'Free multiplayer games with no ads that open in your browser: kart racing, strategy, a board game and card games. Send a link to up to three friends, and AI takes the empty seats.',
   h2: 'Free browser games for you and up to three friends',
   intro: 'Pick a game, send your friends the link and play. Nothing to download, no ads and no account needed. If someone is missing, AI takes the empty seat, so two or three of you can still play a full game.',
@@ -74,6 +74,7 @@ export const games = {
       ['A table for four', 'Open a table and send the invitation to up to three friends. AI takes the empty chairs.'],
     ],
     q: [
+      ['Is it like Monopoly?', 'In part. You also buy streets, build houses and collect rent, but here everyone rolls and plays at the same time. Blockrush is an independent game. Monopoly is a trademark of Hasbro, which has no connection with Blockrush.'],
       ['How long does a game take?', 'You choose the number of rounds before you start, or play until one player is left.'],
       ['Does it work on a phone?', 'Yes. Turn it sideways when the game starts.'],
       ['What if someone has to leave?', 'You can leave at any time. AI plays for you, and you can come back.'],
@@ -93,6 +94,7 @@ export const games = {
       ['A table for four', 'Open a table and send the invitation to up to three friends. AI takes the empty seats.'],
     ],
     q: [
+      ['Is it like UNO?', 'Yes, both come from the Crazy Eights family: you match the colour or the symbol, and there are Skip, Reverse, +2 and +4 cards. The difference is that everyone picks a card at the same time. Speedy Eights is an independent game. UNO is a trademark of Mattel, which has no connection with it.'],
       ['Can we play in turns instead?', 'Yes. Choose the Classic mode at the table, and you play one at a time.'],
       ['How long does a game take?', 'You choose 1, 3, 5 or 10 hands before you start. If first place is tied, there is one more.'],
       ['Does it work on a phone?', 'Yes. Turn it sideways when the game starts.'],
